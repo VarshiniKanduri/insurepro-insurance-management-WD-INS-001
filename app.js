@@ -1,3 +1,7 @@
+// Redirect to login page if no user is logged in
+if (!localStorage.getItem('insurepro_current_user')) {
+  window.location.href = 'login.html';
+}
 const STORAGE_KEY = 'insurance_mgmt_system_v1';
 
 const initialData = {
