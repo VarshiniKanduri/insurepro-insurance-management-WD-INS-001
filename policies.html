@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policies | InsurePro Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="logo">🛡️ InsurePro</h2>
+      <nav>
+        <a href="index.html">📊 Dashboard</a>
+        <a href="policies.html" class="active">📄 Policies</a>
+        <a href="claims.html">📋 Claims</a>
+        <a href="customers.html">👥 Customers</a>
+        <a href="agents.html">🤝 Agents</a>
+        <a href="calculator.html">🧮 Calculator</a>
+        <a href="renewals.html">🔄 Renewals</a>
+        <a href="reports.html">📈 Reports</a>
+        <a href="login.html">🔐 Login / Register</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><h1>Policy Management</h1></header>
+
+      <section class="card">
+        <h2>Create New Policy</h2>
+        <form id="policyForm" class="form-grid">
+          <input type="text" name="customer" placeholder="Customer Full Name" required>
+          <select name="type" required>
+            <option value="Life Insurance">Life Insurance</option>
+            <option value="Health Insurance">Health Insurance</option>
+            <option value="Auto Insurance">Auto Insurance</option>
+            <option value="Home Insurance">Home Insurance</option>
+            <option value="Travel Insurance">Travel Insurance</option>
+          </select>
+          <input type="number" name="coverage" placeholder="Coverage Amount (₹)" required>
+          <input type="number" name="premium" placeholder="Annual Premium (₹)" required>
+          <input type="date" name="expiryDate" required>
+          <select name="status">
+            <option value="Active">Active</option>
+            <option value="Pending">Pending</option>
+            <option value="Expired">Expired</option>
+            <option value="Renewed">Renewed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button type="submit" class="btn-primary">Add Policy</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>All Policies</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Customer</th><th>Type</th><th>Coverage</th>
+              <th>Premium</th><th>Status</th><th>Expiry</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="policiesTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | InsurePro Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="logo">🛡️ InsurePro</h2>
+      <nav>
+        <a href="index.html" class="active">📊 Dashboard</a>
+        <a href="policies.html">📄 Policies</a>
+        <a href="claims.html">📋 Claims</a>
+        <a href="customers.html">👥 Customers</a>
+        <a href="agents.html">🤝 Agents</a>
+        <a href="calculator.html">🧮 Calculator</a>
+        <a href="renewals.html">🔄 Renewals</a>
+        <a href="reports.html">📈 Reports</a>
+        <a href="login.html">🔐 Login / Register</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Dashboard Overview</h1>
+        <div class="user-info">Admin User | <a href="login.html">Logout</a></div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card"><h3>Total Policies</h3><p id="dashTotalPolicies">0</p></div>
+        <div class="stat-card"><h3>Active Policies</h3><p id="dashActivePolicies">0</p></div>
+        <div class="stat-card"><h3>Pending Claims</h3><p id="dashPendingClaims">0</p></div>
+        <div class="stat-card"><h3>Total Revenue</h3><p id="dashTotalRevenue">₹0</p></div>
+      </section>
+
+      <section class="card">
+        <h2>Recent Policies</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Policy ID</th><th>Customer</th><th>Type</th><th>Coverage</th>
+              <th>Premium</th><th>Status</th><th>Expiry</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="policiesTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

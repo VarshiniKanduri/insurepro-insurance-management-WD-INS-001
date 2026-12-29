@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims | InsurePro Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="logo">🛡️ InsurePro</h2>
+      <nav>
+        <a href="index.html">📊 Dashboard</a>
+        <a href="policies.html">📄 Policies</a>
+        <a href="claims.html" class="active">📋 Claims</a>
+        <a href="customers.html">👥 Customers</a>
+        <a href="agents.html">🤝 Agents</a>
+        <a href="calculator.html">🧮 Calculator</a>
+        <a href="renewals.html">🔄 Renewals</a>
+        <a href="reports.html">📈 Reports</a>
+        <a href="login.html">🔐 Login / Register</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><h1>Claims Management</h1></header>
+
+      <section class="card">
+        <h2>File a New Claim</h2>
+        <form id="claimForm" class="form-grid">
+          <input type="text" name="policyId" placeholder="Policy ID (e.g., POL-1001)" required>
+          <input type="text" name="customer" placeholder="Policyholder Name" required>
+          <input type="number" name="amount" placeholder="Claim Amount (₹)" required>
+          <input type="text" name="reason" placeholder="Reason for Claim" required>
+          <button type="submit" class="btn-primary">Submit Claim</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Claims Tracker</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Claim ID</th><th>Policy ID</th><th>Customer</th>
+              <th>Amount</th><th>Reason</th><th>Status</th><th>Process</th>
+            </tr>
+          </thead>
+          <tbody id="claimsTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

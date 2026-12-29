@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | InsurePro Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h2>🛡️ InsurePro Portal</h2>
+    <p>Sign in to manage policies, claims, and renewals.</p>
+
+    <form id="loginForm" class="auth-form">
+      <input type="email" id="loginEmail" placeholder="Work Email" required>
+      <input type="password" id="loginPass" placeholder="Password" required>
+      <p id="loginError" style="color: #DC2626; font-size: 0.85rem; display: none;"></p>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem;">
+      Don't have an account? <a href="register.html" style="color: var(--primary); font-weight: 600;">Register Here</a>
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+      <a href="index.html">← Return to Dashboard</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const errorEl = document.getElementById('loginError');
+
+      const users = JSON.parse(localStorage.getItem('insurepro_users') || '[]');
+      const matchedUser = users.find(u => u.email === email && u.password === password);
+
+      if (users.length > 0 && !matchedUser) {
+        errorEl.textContent = 'Invalid email or password.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      const activeUser = matchedUser || { fullName: email.split('@')[0], email, role: 'Admin' };
+      localStorage.setItem('insurepro_current_user', JSON.stringify(activeUser));
+
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

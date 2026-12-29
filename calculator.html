@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Calculator | InsurePro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="logo">🛡️ InsurePro</h2>
+      <nav>
+        <a href="index.html">📊 Dashboard</a>
+        <a href="policies.html">📄 Policies</a>
+        <a href="claims.html">📋 Claims</a>
+        <a href="customers.html">👥 Customers</a>
+        <a href="agents.html">🤝 Agents</a>
+        <a href="calculator.html" class="active">🧮 Calculator</a>
+        <a href="renewals.html">🔄 Renewals</a>
+        <a href="reports.html">📈 Reports</a>
+        <a href="login.html">🔐 Login / Register</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><h1>Premium Calculator</h1></header>
+
+      <section class="card">
+        <h2>Estimate Insurance Premium</h2>
+        <form id="premiumCalcForm" class="form-grid">
+          <select name="type" required>
+            <option value="Life Insurance">Life Insurance</option>
+            <option value="Health Insurance">Health Insurance</option>
+            <option value="Auto Insurance">Auto Insurance</option>
+            <option value="Home Insurance">Home Insurance</option>
+            <option value="Travel Insurance">Travel Insurance</option>
+          </select>
+          <input type="number" name="coverage" placeholder="Desired Coverage (₹)" required>
+          <input type="number" name="age" placeholder="Applicant Age" required>
+          <select name="risk">
+            <option value="low">Low Risk Profile</option>
+            <option value="high">High Risk Profile</option>
+          </select>
+          <button type="submit" class="btn-primary">Calculate Premium</button>
+        </form>
+        <div class="calc-output">
+          <h3>Estimated Annual Premium: <span id="calculatedPremiumResult">₹0 / year</span></h3>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

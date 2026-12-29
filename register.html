@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | InsurePro Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h2>🛡️ Create Account</h2>
+    <p>Register for the InsurePro Management Portal.</p>
+    
+    <form id="registerForm" class="auth-form">
+      <input type="text" id="regName" placeholder="Full Name" required>
+      <input type="email" id="regEmail" placeholder="Work Email" required>
+      <select id="regRole" required>
+        <option value="Agent">Insurance Agent</option>
+        <option value="Manager">Branch Manager</option>
+        <option value="Admin">System Admin</option>
+      </select>
+      <input type="password" id="regPass" placeholder="Create Password" minlength="6" required>
+      <input type="password" id="regConfirmPass" placeholder="Confirm Password" minlength="6" required>
+      <p id="registerError" style="color: #DC2626; font-size: 0.85rem; display: none;"></p>
+      <button type="submit" class="btn-primary">Register & Continue to Login</button>
+    </form>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem;">
+      Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Sign In</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const fullName = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const role = document.getElementById('regRole').value;
+      const password = document.getElementById('regPass').value;
+      const confirmPassword = document.getElementById('regConfirmPass').value;
+      const errorEl = document.getElementById('registerError');
+
+      if (password !== confirmPassword) {
+        errorEl.textContent = 'Passwords do not match. Please try again.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('insurepro_users') || '[]');
+      users.push({ fullName, email, role, password });
+      localStorage.setItem('insurepro_users', JSON.stringify(users));
+
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
